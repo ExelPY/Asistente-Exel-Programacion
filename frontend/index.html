@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Exel, asistente virtual para practicar Python y C.">
+  <title>Exel, tu compañero de Python y C</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Personaje: capibara robótico -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="capi" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="remera-mini">
+      <path d="M42 200q4-50 58-50t58 50z"/>
+    </clipPath>
+  </defs>
+  <path d="M42 200q4-50 58-50t58 50z" fill="#8a5a36"/>
+  <g class="remera-albirroja" clip-path="url(#remera-mini)">
+    <rect x="36" y="148" width="128" height="54" fill="#f7f9fa"/>
+    <rect x="64" y="148" width="12" height="54" fill="#d92b2b"/>
+    <rect x="94" y="148" width="12" height="54" fill="#d92b2b"/>
+    <rect x="124" y="148" width="12" height="54" fill="#d92b2b"/>
+    <path d="M74 151q26 14 52 0" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+  </g>
+  <g fill="#8a5a36"><circle cx="48" cy="72" r="15"/><circle cx="152" cy="72" r="15"/><rect x="42" y="62" width="116" height="112" rx="48"/></g>
+  <rect x="61" y="115" width="78" height="56" rx="27" fill="#b98558"/>
+  <g fill="#3a2418"><ellipse cx="84" cy="130" rx="6" ry="4"/><ellipse cx="116" cy="130" rx="6" ry="4"/><circle class="parp" cx="70" cy="100" r="7"/></g>
+  <path d="M88 150q12 9 24 0M100 138v12" stroke="#3a2418" stroke-width="3" fill="none"/>
+  <path d="M112 82h35l10 22-14 22-28-5-9-21z" fill="#8fa6ad" stroke="#4c646c" stroke-width="2"/>
+  <circle cx="131" cy="101" r="13" fill="#0b2428"/><g class="ojo"><circle cx="131" cy="101" r="8" fill="none" stroke="#43dcc4" stroke-width="3"/><circle cx="131" cy="101" r="3" fill="#bffff4"/></g>
+  <path d="M145 111l14 14v18M114 86l-8-10" stroke="#43dcc4" stroke-width="2" fill="none"/><circle cx="159" cy="145" r="4" fill="#43dcc4"/>
+  <ellipse cx="100" cy="66" rx="86" ry="17" fill="#e9b949"/>
+  <path d="M57 66q0-52 43-52t43 52q-43 12-86 0z" fill="#f3cc6b"/>
+  <path d="M58 52q42 13 84 0l1 13q-43 13-86 0z" fill="#17776c"/>
+  <path d="M75 25l8 20M100 17v30M125 25l-8 20M25 66l20 3M175 66l-20 3" stroke="#b98a2c" stroke-width="2"/>
+  </symbol>
+  </svg>
+
+  <!-- Navegación principal -->
+  <nav aria-label="Secciones">
+    <b>Exel</b>
+    <button type="button" data-v="chat">Chat</button>
+    <button type="button" data-v="ana">Análisis</button>
+    <button type="button" data-v="eje">Ejercicios</button>
+    <button type="button" data-v="ref">Machete</button>
+    <button type="button" data-v="est">Estadísticas</button>
+    <button type="button" data-v="his">Historial</button>
+  </nav>
+
+  <canvas id="red" aria-hidden="true"></canvas>
+  <div id="dock"></div>
+
+  <main>
+    <header class="top">
+      <small>Tu compañero de Python y C</small>
+      <button type="button" id="anim">Pausar animaciones</button>
+      <button type="button" id="tema">Cambiar tema</button>
+    </header>
+
+    <!-- Chat general -->
+    <section id="chat" aria-labelledby="titulo">
+      <div class="row entre">
+        <h3 id="titulo"></h3>
+        <div class="row">
+          <button type="button" id="bajar">Descargar chat</button>
+          <button type="button" id="nuevo">Nuevo chat</button>
+        </div>
+      </div>
+      <div class="hero">
+        <div id="escena" class="escena">
+          <div class="orbita" aria-hidden="true"><b>def</b><b>{ }</b><b>int</b><b>&lt;/&gt;</b></div>
+          <div id="mascota">
+            <button type="button" class="capi" aria-label="Interactuar con Exel">
+              <svg viewBox="0 0 200 210">
+                <ellipse class="base" cx="100" cy="200" rx="76" ry="8"/>
+                <g class="todo">
+                  <defs>
+                    <clipPath id="remera-torso">
+                      <path d="M40 198q2-58 60-58t60 58z"/>
+                    </clipPath>
+                  </defs>
+                  <path d="M40 198q2-58 60-58t60 58z" fill="#8a5a36"/>
+                  <g class="remera-albirroja" clip-path="url(#remera-torso)">
+                    <rect x="34" y="138" width="132" height="64" fill="#f7f9fa"/>
+                    <rect x="60" y="138" width="13" height="64" fill="#d92b2b"/>
+                    <rect x="93" y="138" width="14" height="64" fill="#d92b2b"/>
+                    <rect x="127" y="138" width="13" height="64" fill="#d92b2b"/>
+                    <path d="M72 142q28 16 56 0" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>
+                  </g>
+                  <ellipse cx="100" cy="186" rx="30" ry="14" fill="#b98558" opacity=".25"/>
+                  <ellipse cx="62" cy="195" rx="15" ry="8" fill="#6e4528"/>
+                  <g class="brazo">
+                    <ellipse cx="146" cy="185" rx="12" ry="21" fill="#6e4528"/>
+                    <g class="terere">
+                      <path d="M156 173l6-22" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                      <circle cx="162" cy="151" r="2.2" fill="#94a3b8"/>
+                      <path d="M144 166h24l-3 24q-9 5-18 0z" fill="#8b5a2b" stroke="#3a2418" stroke-width="1.8"/>
+                      <ellipse cx="156" cy="166" rx="12" ry="3.5" fill="#2f855a"/>
+                      <path d="M146 174h20" stroke="#43dcc4" stroke-width="1.6" opacity=".65"/>
+                    </g>
+                  </g>
+                  <g class="cabeza">
+                    <circle class="oreja i" cx="48" cy="72" r="15" fill="#6e4528"/>
+                    <circle class="oreja d" cx="152" cy="72" r="15" fill="#6e4528"/>
+                    <rect x="42" y="62" width="116" height="108" rx="48" fill="#99663f"/>
+                    <g class="hocico">
+                      <rect x="60" y="114" width="80" height="54" rx="26" fill="#bd8a5c"/>
+                      <ellipse cx="84" cy="128" rx="6" ry="4" fill="#3a2418"/>
+                      <ellipse cx="116" cy="128" rx="6" ry="4" fill="#3a2418"/>
+                      <path class="boca" d="M87 149q13 10 26 0M100 137v15" stroke="#3a2418" stroke-width="3" fill="none"/>
+                    </g>
+                    <g class="vivo"><g class="pupila"><circle cx="70" cy="100" r="8" fill="#24160e"/><circle cx="73" cy="97" r="2.5" fill="#fff"/></g></g>
+                    <path class="dormido" d="M60 101q10 7 20 0" stroke="#24160e" stroke-width="3" fill="none"/>
+                    <path d="M112 81h35l11 22-15 23-28-5-10-22z" fill="#9ab0b7" stroke="#4c646c" stroke-width="2"/>
+                    <circle cx="131" cy="101" r="15" fill="#08202a"/>
+                    <circle class="iris" cx="131" cy="101" r="10" fill="none" stroke="#43dcc4" stroke-width="3" stroke-dasharray="11 5"/>
+                    <g class="pupila"><circle cx="131" cy="101" r="4" fill="#d6fff8"/></g>
+                    <path class="circ" d="M146 112l13 13v20M115 86l-8-11M145 82l9-7" stroke="#43dcc4" stroke-width="2" fill="none"/>
+                    <g class="sombrero">
+                      <ellipse cx="100" cy="66" rx="88" ry="17" fill="#e9b949"/>
+                      <path d="M57 66q0-52 43-52t43 52q-43 12-86 0z" fill="#f3cc6b"/>
+                      <path d="M58 51q42 13 84 0l1 14q-43 13-86 0z" fill="#17776c"/>
+                      <path d="M75 25l8 20M100 17v28M125 25l-8 20M22 66l23 3M178 66l-23 3M40 76l18-3M160 76l-18-3" stroke="#b98a2c" stroke-width="2"/>
+                    </g>
+                  </g>
+                </g>
+                <path class="haz" d="M131 101L30 210h170z" fill="#43dcc4"/>
+                <g class="zzz" fill="#43dcc4" font-size="22" font-weight="700"><text x="158" y="60">z</text><text x="172" y="42">z</text><text x="184" y="22">Z</text></g>
+              </svg>
+            </button>
+            <output id="globo"></output>
+          </div>
+        </div>
+        <p>¡Hola! Soy Exel. Tocame, o contame qué estás programando en Python o C.</p>
+        <div class="row trucos">
+          <button type="button" data-truco="saludar">Saludar</button>
+          <button type="button" data-truco="saltar">Saltar</button>
+          <button type="button" data-truco="sombrero">Sombrero</button>
+          <button type="button" data-truco="dormir">Siesta</button>
+        </div>
+      </div>
+      <div id="msgs" aria-live="polite"></div>
+      <div class="row" id="sug"></div>
+      <details>
+        <summary>Temas para preguntar</summary>
+        <h4>Python</h4>
+        <div class="row">
+          <button type="button" data-q="Explicame variables en Python">Variables</button>
+          <button type="button" data-q="Explicame condicionales en Python">Condicionales</button>
+          <button type="button" data-q="Explicame bucles en Python">Bucles</button>
+          <button type="button" data-q="Explicame funciones en Python">Funciones</button>
+          <button type="button" data-q="Explicame interfaz gráfica en Python">Interfaz gráfica</button>
+        </div>
+        <h4>C</h4>
+        <div class="row">
+          <button type="button" data-q="Explicame variables en C">Variables</button>
+          <button type="button" data-q="Explicame vectores en C">Vectores</button>
+          <button type="button" data-q="Explicame matrices en C">Matrices</button>
+          <button type="button" data-q="Explicame punteros en C">Punteros</button>
+        </div>
+      </details>
+      <div class="row">
+        <textarea id="in" rows="2" placeholder="Preguntame algo o pegá tu código" aria-label="Mensaje"></textarea>
+        <button type="button" class="go" id="env">Enviar</button>
+      </div>
+    </section>
+
+    <!-- Análisis de código -->
+    <section id="ana">
+      <h1>Análisis de código</h1>
+      <p>Pegá tu programa y te marco errores comunes. No lo ejecuto ni lo compilo.</p>
+      <div class="row">
+        <select id="lang" aria-label="Lenguaje">
+          <option value="auto">Detectar lenguaje</option>
+          <option value="py">Python</option>
+          <option value="c">C</option>
+        </select>
+        <button type="button" id="demo">Cargar ejemplo</button>
+      </div>
+      <textarea id="code" rows="12" spellcheck="false" aria-label="Código"></textarea>
+      <div class="row">
+        <button type="button" class="go" id="revisar">Analizar código</button>
+      </div>
+      <div id="res" aria-live="polite"></div>
+      <details class="card">
+        <summary>Qué revisa Exel</summary>
+        <h4>En los dos lenguajes</h4>
+        <ul>
+          <li>Paréntesis, corchetes y llaves sin cerrar.</li>
+          <li>Uso de “=” donde iba “==”.</li>
+        </ul>
+        <h4>En Python</h4>
+        <ul>
+          <li>Faltan los dos puntos al abrir un bloque.</li>
+          <li>Comparaciones con None.</li>
+          <li>Valores por defecto mutables.</li>
+          <li>Mezcla de tabs y espacios.</li>
+        </ul>
+        <h4>En C</h4>
+        <ul>
+          <li>Punto y coma faltante.</li>
+          <li>Uso de gets().</li>
+          <li>Problemas habituales con scanf.</li>
+          <li>Límites de vectores en los bucles.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- Ejercicios -->
+    <section id="eje">
+      <h1>Ejercicios de lógica</h1>
+      <ol>
+        <li>Elegí un lenguaje y un módulo.</li>
+        <li>Seguí el código a mano antes de responder.</li>
+        <li>Resolvé el desafío y revisalo en Análisis.</li>
+      </ol>
+      <div class="row" id="tabs"></div>
+      <small id="avance"></small>
+      <progress id="prog" aria-label="Avance"></progress>
+      <div class="row" id="mods"></div>
+      <div id="ej"></div>
+    </section>
+
+    <!-- Machete de referencia -->
+    <section id="ref">
+      <h1>Machete</h1>
+      <p>Ejemplos cortos para copiar o probar.</p>
+      <h2>Python</h2>
+      <div class="grid" data-l="py">
+        <article class="card">
+          <h3>Variables</h3>
+          <pre>nombre = "Sol"
+edad = 20
+print(f"{nombre}: {edad}")</pre>
+        </article>
+        <article class="card">
+          <h3>Condicionales</h3>
+          <pre>nota = 7
+if nota >= 6:
+    print("Aprobado")
+else:
+    print("A repasar")</pre>
+        </article>
+        <article class="card">
+          <h3>Repetitivas</h3>
+          <pre>for i in range(1, 4):
+    print(i)
+
+n = 3
+while n > 0:
+    n -= 1</pre>
+        </article>
+        <article class="card">
+          <h3>Funciones</h3>
+          <pre>def area(base, altura):
+    return base * altura
+
+print(area(3, 4))</pre>
+        </article>
+        <article class="card">
+          <h3>Interfaz gráfica</h3>
+          <pre>import tkinter as tk
+
+v = tk.Tk()
+tk.Label(v, text="Hola").pack()
+v.mainloop()</pre>
+        </article>
+      </div>
+      <h2>C</h2>
+      <div class="grid" data-l="c">
+        <article class="card">
+          <h3>Variables</h3>
+          <pre>int edad = 20;
+float nota = 7.5f;
+printf("%d %.1f", edad, nota);</pre>
+        </article>
+        <article class="card">
+          <h3>Condicionales</h3>
+          <pre>if (nota >= 6) {
+    puts("Aprobado");
+} else {
+    puts("A repasar");
+}</pre>
+        </article>
+        <article class="card">
+          <h3>Repetitivas</h3>
+          <pre>for (int i = 1; i &lt; 4; i++) {
+    printf("%d\n", i);
+}</pre>
+        </article>
+        <article class="card">
+          <h3>Vectores</h3>
+          <pre>int v[3] = {4, 8, 2};
+int suma = 0;
+for (int i = 0; i &lt; 3; i++) {
+    suma += v[i];
+}</pre>
+        </article>
+        <article class="card">
+          <h3>Matrices</h3>
+          <pre>int m[2][2] = {{1, 2}, {3, 4}};
+printf("%d", m[1][0]);</pre>
+        </article>
+        <article class="card">
+          <h3>Funciones</h3>
+          <pre>int area(int base, int altura) {
+    return base * altura;
+}</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section id="est">
+      <h1>Estadísticas de uso</h1>
+      <div class="grid" id="kpi"></div>
+      <div class="card">
+        <h3>Actividad de los últimos 7 días</h3>
+        <small>Los días anteriores a hoy incluyen datos de demostración.</small>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="card" id="split"></div>
+    </section>
+
+    <!-- Historial -->
+    <section id="his">
+      <h1>Historial de chats</h1>
+      <input type="search" id="buscar" placeholder="Buscar por título o fecha" aria-label="Buscar chats">
+      <div id="lista"></div>
+    </section>
+
+    <footer>
+      <small>Exel es una demostración: las respuestas están predefinidas.</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
