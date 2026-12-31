@@ -68,7 +68,7 @@ function md(texto){
 }
 
 const GROQ={
-  url:'[https://tu-worker.workers.dev/api/chat](https://tu-worker.workers.dev/api/chat)',
+  url: 'https://asistentelexel.origins9020.workers.dev',
   models:['openai/gpt-oss-20b']
 };
 const SYSTEM_EXEL='Sos Exel, un tutor amable y claro de programación en Python y C para estudiantes hispanohablantes. Respondé en español rioplatense breve, con ejemplos cortos en bloques ``` cuando correspondan. Solo haz lo que te piden en el chat general, no hagas más cosas externas a las de la petición del usuario.';

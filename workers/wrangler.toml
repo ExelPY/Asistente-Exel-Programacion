@@ -1,3 +1,4 @@
-name = "exel-groq-worker"
+name = "asistentelexel"
 main = "worker.js"
 compatibility_date = "2026-12-01"
+

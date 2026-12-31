@@ -3,7 +3,7 @@ const ALLOWED_MODELS = [
 ];
 
 const ALLOWED_ORIGINS = [
-  'https://tu-proyecto.pages.dev',
+  'https://asistentelexel.origins9020.workers.dev',
   'http://localhost:5500',
   'http://127.0.0.1:5500'
 ];
